@@ -24,7 +24,7 @@ workflows:
           fi
       - name: Install dependencies
         script: |
-          npm install --no-audit --no-fund
+          npm install --legacy-peer-deps --no-audit --no-fund
       - name: Build web app and sync Capacitor Android project
         script: |
           npm run build:android
