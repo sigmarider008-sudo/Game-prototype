@@ -1,0 +1,6 @@
+{
+  "name": "Cinderbell",
+  "description": "A hand-painted twilight temple courtyard action game where you wield a forged brass censer, deflect ember darts, light four corner braziers, and survive the Eclipse Warden.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

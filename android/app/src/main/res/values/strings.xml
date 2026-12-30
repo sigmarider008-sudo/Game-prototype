@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Cinderbell</string>
+    <string name="title_activity_main">Cinderbell</string>
+    <string name="package_name">com.cinderbell.game</string>
+    <string name="custom_url_scheme">com.cinderbell.game</string>
+</resources>

@@ -1,0 +1,664 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #121621;
+    color: #f3ebdc;
+    font-family: var(--font-sans);
+    touch-action: none;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-text-shadow {
+  text-shadow:
+    0 1px 2px rgba(6, 8, 14, 0.98),
+    0 0 3px rgba(6, 8, 14, 0.95),
+    0 2px 10px rgba(6, 8, 14, 0.9);
+}
+
+/* Keep the entire game permanently in landscape even on portrait viewports */
+.landscape-lock-stage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100vh;
+  width: 100dvh;
+  height: 100vw;
+  height: 100dvw;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+}
+
+[data-landscape-rotated="true"] .title-overlay-root {
+  padding: 1rem 1.35rem;
+}
+
+[data-landscape-rotated="true"] .title-frame {
+  inset: 0.45rem;
+}
+
+[data-landscape-rotated="true"] .title-best {
+  top: 0.95rem;
+  left: 1rem;
+}
+
+[data-landscape-rotated="true"] .title-utility {
+  top: 0.95rem;
+  right: 1rem;
+}
+
+[data-landscape-rotated="true"] .title-front-end {
+  gap: 0.6rem;
+}
+
+[data-landscape-rotated="true"] .title-menu-logo svg,
+[data-landscape-rotated="true"] .loading-logo svg {
+  width: 220px;
+}
+
+@media (max-height: 500px) {
+  .title-menu-logo svg {
+    width: 220px;
+  }
+}
+
+[data-landscape-rotated="true"] .loading-content {
+  gap: 1.1rem;
+}
+
+[data-landscape-rotated="true"] .diff-grid {
+  max-width: 560px;
+  gap: 0.55rem;
+}
+
+[data-landscape-rotated="true"] .diff-card {
+  padding: 0.45rem 0.6rem;
+}
+
+[data-landscape-rotated="true"] .diff-card-emblem {
+  width: 2.55rem;
+  height: 2.55rem;
+}
+
+[data-landscape-rotated="true"] .diff-card-title {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+}
+
+[data-landscape-rotated="true"] .diff-card-spec {
+  margin-top: 0.1rem;
+  font-size: 0.625rem;
+}
+
+[data-landscape-rotated="true"] .title-play-btn,
+[data-landscape-rotated="true"] .title-endless-btn {
+  min-width: 10rem;
+  padding: 0.55rem 1.35rem;
+  font-size: 0.95rem;
+}
+
+[data-landscape-rotated="true"] .hud-overlay-root {
+  padding: 0.65rem 1.1rem;
+}
+
+[data-landscape-rotated="true"] .end-run-panel {
+  padding: 1rem 1.25rem;
+  gap: 1.25rem;
+  max-width: 600px;
+}
+
+[data-landscape-rotated="true"] .end-run-crest {
+  width: 5rem;
+  height: 5rem;
+}
+
+[data-landscape-rotated="true"] .end-run-title {
+  font-size: 1.3rem;
+}
+
+/* Difficulty Atmosphere Themes — smoothly crossfades across all UI elements */
+[data-difficulty="standard"] {
+  --theme-accent: #e5a93c;
+  --theme-accent-bright: #ffe291;
+  --theme-accent-deep: #8c5d18;
+  --theme-cta-top: #e85d46;
+  --theme-cta-bottom: #b93626;
+  --theme-cta-hover-top: #f26c56;
+  --theme-cta-hover-bottom: #cb4130;
+  --theme-cta-ink: #fff8ea;
+  --theme-surface-top: rgba(34, 42, 60, 0.86);
+  --theme-surface-bottom: rgba(18, 22, 34, 0.92);
+  --theme-panel-top: rgba(35, 43, 62, 0.96);
+  --theme-panel-bottom: rgba(19, 24, 36, 0.98);
+  --theme-border: rgba(229, 169, 60, 0.42);
+  --theme-border-strong: rgba(255, 226, 145, 0.65);
+  --theme-glow: rgba(245, 165, 58, 0.34);
+  --theme-scrim: rgba(14, 18, 28, 0.72);
+  --theme-text-muted: #cfc4b0;
+  --theme-text-accent: #f8d47a;
+}
+
+[data-difficulty="kindled"] {
+  --theme-accent: #f2b44b;
+  --theme-accent-bright: #fff0a8;
+  --theme-accent-deep: #9f6a1c;
+  --theme-cta-top: #ed8138;
+  --theme-cta-bottom: #bc4b1c;
+  --theme-cta-hover-top: #f7924b;
+  --theme-cta-hover-bottom: #cd5926;
+  --theme-cta-ink: #fffaf0;
+  --theme-surface-top: rgba(54, 42, 54, 0.86);
+  --theme-surface-bottom: rgba(28, 22, 32, 0.92);
+  --theme-panel-top: rgba(52, 40, 52, 0.96);
+  --theme-panel-bottom: rgba(26, 20, 30, 0.98);
+  --theme-border: rgba(245, 190, 88, 0.48);
+  --theme-border-strong: rgba(255, 240, 168, 0.72);
+  --theme-glow: rgba(255, 196, 92, 0.44);
+  --theme-scrim: rgba(34, 24, 30, 0.68);
+  --theme-text-muted: #dfd0b8;
+  --theme-text-accent: #ffe699;
+}
+
+[data-difficulty="eclipse"] {
+  --theme-accent: #e05348;
+  --theme-accent-bright: #ff9c87;
+  --theme-accent-deep: #7a1f24;
+  --theme-cta-top: #d9383a;
+  --theme-cta-bottom: #8e1b24;
+  --theme-cta-hover-top: #e8484a;
+  --theme-cta-hover-bottom: #a5242d;
+  --theme-cta-ink: #fff2ef;
+  --theme-surface-top: rgba(42, 20, 32, 0.88);
+  --theme-surface-bottom: rgba(16, 10, 18, 0.94);
+  --theme-panel-top: rgba(40, 18, 30, 0.97);
+  --theme-panel-bottom: rgba(15, 9, 17, 0.99);
+  --theme-border: rgba(224, 83, 72, 0.46);
+  --theme-border-strong: rgba(255, 148, 128, 0.72);
+  --theme-glow: rgba(224, 62, 62, 0.42);
+  --theme-scrim: rgba(14, 7, 14, 0.78);
+  --theme-text-muted: #ccb2b4;
+  --theme-text-accent: #ff9c87;
+}
+
+/* Tactile carved lacquerware & hammered metal UI surfaces */
+.lacquer-panel {
+  background: linear-gradient(180deg, var(--theme-panel-top) 0%, var(--theme-panel-bottom) 100%);
+  border: 1px solid var(--theme-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 205, 0.16),
+    inset 0 -1px 0 rgba(6, 8, 12, 0.65),
+    0 28px 72px rgba(0, 0, 0, 0.76),
+    0 0 36px -8px var(--theme-glow);
+  transition: background 420ms ease, border-color 420ms ease, box-shadow 420ms ease;
+}
+
+.lacquer-plate {
+  background: linear-gradient(180deg, var(--theme-surface-top) 0%, var(--theme-surface-bottom) 100%);
+  border: 1px solid var(--theme-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 205, 0.18),
+    inset 0 -1px 0 rgba(6, 8, 12, 0.55),
+    0 8px 20px rgba(6, 8, 14, 0.52);
+  transition: background 420ms ease, border-color 420ms ease, box-shadow 420ms ease;
+}
+
+.lacquer-keycap {
+  background: linear-gradient(180deg, var(--theme-surface-top) 0%, var(--theme-surface-bottom) 100%);
+  border: 1px solid var(--theme-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 210, 0.2),
+    inset 0 -2px 0 rgba(5, 7, 12, 0.65),
+    0 6px 14px rgba(5, 7, 12, 0.45);
+  transition: background 380ms ease, border-color 220ms ease, box-shadow 380ms ease, opacity 150ms ease;
+}
+
+.lacquer-icon-btn {
+  background: linear-gradient(180deg, var(--theme-surface-top) 0%, var(--theme-surface-bottom) 100%);
+  border: 1px solid var(--theme-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 212, 0.22),
+    inset 0 -2px 0 rgba(5, 7, 12, 0.6),
+    0 5px 14px rgba(6, 8, 14, 0.5);
+  transition: transform 150ms ease, border-color 180ms ease, color 180ms ease, background 400ms ease, box-shadow 300ms ease;
+}
+
+.lacquer-icon-btn:hover {
+  border-color: var(--theme-border-strong);
+  color: var(--theme-accent-bright);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.3),
+    inset 0 -2px 0 rgba(5, 7, 12, 0.55),
+    0 8px 18px rgba(6, 8, 14, 0.55),
+    0 0 14px -2px var(--theme-glow);
+}
+
+.lacquer-btn-primary {
+  background: linear-gradient(180deg, var(--theme-cta-top) 0%, var(--theme-cta-bottom) 100%);
+  color: var(--theme-cta-ink);
+  border: 1px solid var(--theme-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 216, 0.38),
+    inset 0 -3px 0 rgba(36, 8, 6, 0.48),
+    0 10px 26px rgba(8, 10, 16, 0.62),
+    0 0 22px -2px var(--theme-glow);
+  transition: transform 150ms ease, background 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.lacquer-btn-primary:hover {
+  background: linear-gradient(180deg, var(--theme-cta-hover-top) 0%, var(--theme-cta-hover-bottom) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 226, 0.48),
+    inset 0 -3px 0 rgba(36, 8, 6, 0.45),
+    0 14px 30px rgba(8, 10, 16, 0.68),
+    0 0 28px 0 var(--theme-glow);
+}
+
+.lacquer-btn-primary:active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow:
+    inset 0 2px 4px rgba(24, 6, 4, 0.5),
+    0 4px 12px rgba(8, 10, 16, 0.55);
+}
+
+.lacquer-btn-secondary {
+  background: linear-gradient(180deg, var(--theme-surface-top) 0%, var(--theme-surface-bottom) 100%);
+  border: 1px solid var(--theme-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 210, 0.16),
+    inset 0 -2px 0 rgba(5, 7, 12, 0.55),
+    0 6px 16px rgba(6, 8, 14, 0.45);
+  transition: transform 150ms ease, border-color 200ms ease, background 380ms ease, box-shadow 240ms ease;
+}
+
+.lacquer-btn-secondary:hover {
+  border-color: var(--theme-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 210, 0.25),
+    inset 0 -2px 0 rgba(5, 7, 12, 0.5),
+    0 8px 20px rgba(6, 8, 14, 0.52),
+    0 0 16px -4px var(--theme-glow);
+}
+
+.lacquer-card {
+  background: linear-gradient(180deg, var(--theme-surface-top) 0%, var(--theme-surface-bottom) 100%);
+  border: 1px solid var(--theme-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 212, 0.16),
+    inset 0 -2px 0 rgba(5, 7, 12, 0.55),
+    0 8px 20px rgba(6, 8, 14, 0.48);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 220ms ease;
+}
+
+.lacquer-card:hover {
+  border-color: var(--theme-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 222, 0.28),
+    inset 0 -2px 0 rgba(5, 7, 12, 0.45),
+    0 14px 28px rgba(4, 6, 12, 0.62),
+    0 0 24px -4px var(--theme-glow);
+}
+
+.theme-accent-text {
+  color: var(--theme-text-accent);
+  transition: color 380ms ease;
+}
+
+.theme-muted-text {
+  color: var(--theme-text-muted);
+  transition: color 380ms ease;
+}
+
+/* Entrance choreography */
+@keyframes modalEnter {
+  from {
+    opacity: 0.35;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes staggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-stagger-1 {
+  animation: staggerIn 380ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+.animate-stagger-2 {
+  animation: staggerIn 380ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+.animate-stagger-3 {
+  animation: staggerIn 380ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+}
+.animate-stagger-4 {
+  animation: staggerIn 420ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
+}
+
+/* Living bell tassel sway on title crest */
+@keyframes bellSway {
+  0%, 100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+.animate-bell-sway {
+  transform-origin: 42px 20px;
+  animation: bellSway 3.6s ease-in-out infinite;
+}
+
+@keyframes tasselSway {
+  0%, 100% {
+    transform: rotate(9deg);
+  }
+  50% {
+    transform: rotate(-9deg);
+  }
+}
+
+.animate-tassel-sway {
+  transform-origin: 42px 66px;
+  animation: tasselSway 2.4s ease-in-out infinite;
+}
+
+/* Soft breathing glow behind primary CTA */
+@keyframes ctaPulse {
+  0%, 100% {
+    box-shadow: 0 8px 24px rgba(10, 12, 18, 0.6), 0 0 0 0 rgba(242, 115, 91, 0.38);
+  }
+  50% {
+    box-shadow: 0 10px 30px rgba(10, 12, 18, 0.68), 0 0 22px 2px rgba(248, 212, 122, 0.34);
+  }
+}
+
+.animate-cta-pulse {
+  animation: ctaPulse 2.8s ease-in-out infinite;
+}
+
+/* Gloss sheen sweep across CTA button */
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%, 100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.cta-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 245, 214, 0) 0%,
+    rgba(255, 245, 214, 0.28) 50%,
+    rgba(255, 245, 214, 0) 100%
+  );
+  animation: sheenSweep 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Living flame flicker on HUD pips */
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.95;
+  }
+  35% {
+    transform: scaleY(1.13) scaleX(0.94);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(0.92) scaleX(1.06);
+    opacity: 0.88;
+  }
+}
+
+.animate-flame-lit {
+  transform-origin: center bottom;
+  animation: flameFlicker 1.5s ease-in-out infinite;
+}
+
+/* Vitality wax seal reaction */
+@keyframes sealPop {
+  0% {
+    transform: scale(0.75);
+  }
+  55% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-seal-pop {
+  animation: sealPop 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sealCritical {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+}
+
+.animate-seal-critical {
+  animation: sealCritical 0.95s ease-in-out infinite;
+}
+
+/* Score & combo live pop */
+@keyframes scoreBump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.22) translateY(-2px);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-score-bump {
+  animation: scoreBump 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes floatDelta {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.92);
+  }
+}
+
+.animate-float-delta {
+  animation: floatDelta 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Expanding calligraphic wave banner */
+@keyframes waveLineExpand {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-wave-line {
+  animation: waveLineExpand 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes waveTitleIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+    letter-spacing: 0.14em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0.04em;
+  }
+}
+
+.animate-wave-title {
+  animation: waveTitleIn 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Ability ready flash */
+@keyframes readyPulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-ready-pulse {
+  animation: readyPulse 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes damageFlash {
+  0% {
+    opacity: 0.52;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-damage-flash {
+  animation: damageFlash 280ms ease-out forwards;
+}
+
+/* Subtle gold crest float on title */
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 4.6s ease-in-out infinite;
+}
+
+@keyframes badgeGlow {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-badge-glow {
+  animation: badgeGlow 2.2s ease-in-out infinite;
+}
+
+/* Gentle rotation cue on portrait mobile prompt */
+@keyframes rotatePhone {
+  0%, 18% {
+    transform: rotate(0deg);
+  }
+  50%, 72% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-rotate-phone {
+  animation: rotatePhone 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Subtle ambient Ken Burns drift on painted temple key art */
+@keyframes keyartDrift {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-1.1%, -0.7%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+}
+
+.animate-keyart-drift {
+  animation: keyartDrift 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-bell-sway,
+  .animate-tassel-sway,
+  .animate-cta-pulse,
+  .animate-flame-lit,
+  .animate-seal-critical,
+  .animate-subtle-float,
+  .animate-badge-glow,
+  .animate-rotate-phone,
+  .animate-keyart-drift,
+  .cta-sheen::after {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Cinderbell",
+  "short_name": "Cinderbell",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#141923",
+  "theme_color": "#141923"
+}
