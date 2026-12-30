@@ -1,0 +1,37 @@
+workflows:
+  cinderbell-android-apk:
+    name: Cinderbell Android APK
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      node: 22
+      java: 21
+    cache:
+      cache_paths:
+        - $HOME/.gradle/caches
+        - node_modules
+    scripts:
+      - name: Configure Android SDK and Platform 36
+        script: |
+          SDK_DIR="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "sdk.dir=$SDK_DIR" > "$CM_BUILD_DIR/android/local.properties"
+          SDKMANAGER="$(which sdkmanager 2>/dev/null || find "$SDK_DIR/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses > /dev/null || true
+            "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" < /dev/null
+          else
+            echo "sdkmanager not found under $SDK_DIR; relying on preinstalled SDK"
+          fi
+      - name: Install dependencies
+        script: |
+          npm install --no-audit --no-fund
+      - name: Build web app and sync Capacitor Android project
+        script: |
+          npm run build:android
+      - name: Build debug APK with Gradle
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace < /dev/null
+    artifacts:
+      - android/app/build/outputs/apk/debug/*.apk
